@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SupportAI – Enterprise Customer Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="chat-app">
+    <header class="chat-header">
+      <div class="brand">
+        <div class="avatar">AI</div>
+        <div>
+          <h1>SupportAI Assistant</h1>
+          <p><span class="dot"></span> Online · Replies instantly</p>
+        </div>
+      </div>
+      <button id="clear-btn" class="ghost-btn" type="button">New chat</button>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="msg bot">
+        <div class="bubble">Hello! 👋 I'm your customer support assistant. How can I help you today?</div>
+      </div>
+    </section>
+
+    <div id="suggestions" class="suggestions">
+      <button type="button" class="chip">Track my order</button>
+      <button type="button" class="chip">Refund policy</button>
+      <button type="button" class="chip">Reset my password</button>
+      <button type="button" class="chip">Talk to a human</button>
+    </div>
+
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <form id="chat-form" class="input-bar" autocomplete="off">
+      <textarea id="user-input" rows="1" maxlength="2000" placeholder="Type your message…" aria-label="Message"></textarea>
+      <button id="send-btn" type="submit" aria-label="Send">Send</button>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
